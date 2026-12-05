@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dtu2d0hmvo713"]
+
+[ext_resource type="PackedScene" uid="uid://bqd0axri3nlj8" path="res://Scenes/character_body_3d.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bu7pqbkauorfb" path="res://Scenes/floor.tscn" id="2_8gbba"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oigrb"]
+
+[sub_resource type="Sky" id="Sky_nrqfx"]
+sky_material = SubResource("ProceduralSkyMaterial_oigrb")
+
+[sub_resource type="Environment" id="Environment_el3wl"]
+background_mode = 2
+sky = SubResource("Sky_nrqfx")
+
+[node name="main" type="Node3D" unique_id=1289387613]
+
+[node name="level" type="Node3D" parent="." unique_id=159880304]
+
+[node name="floor" parent="level" unique_id=1024820584 instance=ExtResource("2_8gbba")]
+
+[node name="environment" type="Node3D" parent="." unique_id=329265536]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="environment" unique_id=273222479]
+environment = SubResource("Environment_el3wl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment" unique_id=1458039359]
+transform = Transform3D(1, 0, 0, 0, 0.76333773, 0.64599955, 0, -0.64599955, 0.76333773, 0, 1.5135825, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=1001633153 instance=ExtResource("1_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.136322, 0)

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bqd0axri3nlj8"]
+
+[ext_resource type="Script" uid="uid://bceng1exvijmr" path="res://character_body_3d.gd" id="1_hr86y"]
+[ext_resource type="Script" uid="uid://02rrs6mbnvys" path="res://Scripts/reticle.gd" id="2_fn5od"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_el3wl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
+size = Vector3(1, 1.7617188, 1)
+
+[sub_resource type="GDScript" id="GDScript_fn5od"]
+script/source = "extends Line2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="player" type="CharacterBody3D" unique_id=1001633153]
+script = ExtResource("1_hr86y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=955265202]
+mesh = SubResource("CapsuleMesh_el3wl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1257376848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06347656, 0)
+shape = SubResource("BoxShape3D_jjvhh")
+
+[node name="neck" type="Node3D" parent="." unique_id=723391095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5363358, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck" unique_id=1564005307]
+
+[node name="Control" type="Control" parent="." unique_id=762789556]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 1
+
+[node name="reticle" type="CenterContainer" parent="Control" unique_id=1868979958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fn5od")
+
+[node name="top" type="Line2D" parent="Control/reticle" unique_id=1928122644]
+points = PackedVector2Array(0, -5, 0, -15)
+width = 2.0
+script = SubResource("GDScript_fn5od")
+
+[node name="right" type="Line2D" parent="Control/reticle" unique_id=1919472076]
+points = PackedVector2Array(5, 0, 15, 0)
+width = 2.0
+
+[node name="bottom" type="Line2D" parent="Control/reticle" unique_id=283058117]
+points = PackedVector2Array(0, 5, 0, 15)
+width = 2.0
+
+[node name="left" type="Line2D" parent="Control/reticle" unique_id=1868976013]
+points = PackedVector2Array(-5, 0, -15, 0)
+width = 2.0
